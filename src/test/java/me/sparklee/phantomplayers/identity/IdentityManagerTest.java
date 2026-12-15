@@ -141,6 +141,11 @@ class IdentityManagerTest {
             manager.ensure("Temp" + i);
             manager.releaseTransient("temp" + i);
         }
+        assertEquals(1, manager.enabledCount());
+        manager.ensure("Other");
+        assertEquals(2, manager.enabledCount());
+        manager.releaseTransient("Other");
+        assertEquals(1, manager.enabledCount());
         manager.releaseTransient("ALPHA");
         assertEquals(1, manager.size());
         assertTrue(manager.contains("alpha"));

@@ -129,7 +129,7 @@ public final class PhantomPlayers extends JavaPlugin {
 
         placeholders = new PlaceholderIntegration(
                 getServer().getPluginManager().getPlugin("PlaceholderAPI") != null);
-        if (placeholders.install(this::placeholderStats, getDescription().getVersion(),
+        if (placeholders.available() && placeholders.install(this::placeholderStats, getDescription().getVersion(),
                 expansion -> expansion.register()) && placeholderLogged.compareAndSet(false, true)) {
             getLogger().info("PlaceholderAPI expansion \"phantomplayers\" is registered.");
         }
@@ -247,7 +247,7 @@ public final class PhantomPlayers extends JavaPlugin {
         presentation.updateSettings(next);
         skins.apply(next.profiles());
         chatManager.apply(chatResult.config(), next.chat().broadcastToConsole());
-        if (placeholders != null && placeholders.install(this::placeholderStats,
+        if (placeholders != null && placeholders.available() && placeholders.install(this::placeholderStats,
                 getDescription().getVersion(), expansion -> expansion.register())
                 && placeholderLogged.compareAndSet(false, true)) {
             getLogger().info("PlaceholderAPI expansion \"phantomplayers\" is registered.");
