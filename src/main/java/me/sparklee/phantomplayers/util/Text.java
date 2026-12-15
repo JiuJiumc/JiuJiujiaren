@@ -7,7 +7,7 @@ import net.kyori.adventure.text.format.TextDecoration;
 public final class Text {
 
     private static final Component PREFIX = Component.text("[", NamedTextColor.DARK_AQUA)
-            .append(Component.text("PhantomPlayers", NamedTextColor.AQUA))
+            .append(Component.text("JiuJiujiaren", NamedTextColor.AQUA))
             .append(Component.text("] ", NamedTextColor.DARK_AQUA))
             .decoration(TextDecoration.ITALIC, false);
 

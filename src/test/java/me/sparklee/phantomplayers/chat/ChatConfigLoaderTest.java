@@ -19,7 +19,8 @@ class ChatConfigLoaderTest {
                     new String(stream.readAllBytes(), StandardCharsets.UTF_8));
             assertFalse(result.hasErrors(), String.join("; ", result.errors()));
             assertEquals(12, result.config().templates().size());
-            assertTrue(result.config().canRun());
+            assertFalse(result.config().settings().enabled(), "The fork ships with silent simulated players");
+            assertFalse(result.config().canRun());
             assertTrue(result.config().settings().maxDelaySeconds()
                     >= result.config().settings().minDelaySeconds());
         }

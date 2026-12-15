@@ -1,12 +1,9 @@
-# PhantomPlayers conversation configuration
-# --------------------------------------------------------------------------
-# Templates are shared by the whole fake population. You never need a
-# per-player conversation file. Placeholders {player1}, {player2}, ...
-# resolve to distinct active fake players. A line is broadcast exactly as
-# written after placeholder substitution.
-# --------------------------------------------------------------------------
+# JiuJiujiaren 模拟聊天。默认静默，不广播新人欢迎、进退服或模拟对话。
+# enabled 改为 true 后才会播报下方模板。间隔和冷却按秒，限制同时对话数和每段行数。
+# selection 依次控制延迟随机化、避免同一人连续发言、避免重复模板。
+# templates 的 weight 为选择权重，lines 中的 {player1}、{player2} 对应不同假人。
 settings:
-  enabled: true
+  enabled: false
   min-delay-seconds: 8
   max-delay-seconds: 35
   conversation-cooldown-seconds: 60

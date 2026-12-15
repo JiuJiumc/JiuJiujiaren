@@ -24,7 +24,7 @@ public final class NmsLoader {
             return packets;
         } catch (ReflectiveOperationException exception) {
             throw new CompatibilityException("This server build does not expose the expected mojmap packet "
-                    + "classes. No NMS classes are bundled with PhantomPlayers. Cause: "
+                    + "classes. No NMS classes are bundled with JiuJiujiaren. Cause: "
                     + exception.getClass().getSimpleName()
                     + (exception.getMessage() == null ? "" : " - " + exception.getMessage()), exception);
         }

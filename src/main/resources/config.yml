@@ -1,29 +1,21 @@
-# PhantomPlayers configuration
-# --------------------------------------------------------------------------
-# config-version is managed by the plugin. Do not edit it manually.
-# Missing keys fall back to built-in defaults; existing values are kept.
-# --------------------------------------------------------------------------
+# JiuJiujiaren 配置。请保留版本号，修改后执行 /fp reload。
 config-version: 1
 
+# 假人仅通过数据包展示，不创建真实玩家，不触发新人欢迎或进退服事件。
 population:
-  # Maximum number of simultaneously active fake players.
+  # 同时存在的假人数上限，1～10000。按客户端负载调整。
   max-active: 100
-
-  # "spawnall" is processed in batches to avoid a large instantaneous load.
+  # 每批 1～1000 个。建议分小批，降低瞬时发包量。
   spawn-batch-size: 10
+  # 每批间隔，20 刻约 1 秒，实际至少 1 刻。
   spawn-batch-delay-ticks: 20
-
-  # Number of recently active names that are avoided when selecting new
-  # identities for "spawnall", provided enough alternatives exist.
+  # 最近使用过的名字优先避开，填 0 关闭。
   recent-name-memory: 50
-
-  # Spread spawnall locations around the origin on the horizontal plane.
+  # 批量生成时是否随机散开，半径为 0～128 格。
   spawn-spread:
     enabled: true
     radius: 6.0
-
-  # Used when "/fp spawn" or "/fp spawnall" is executed from the console.
-  # The world must be loaded when the command runs.
+  # 控制台生成位置。请使用已加载的世界名，游戏内执行使用玩家位置。
   console-spawn:
     world: world
     x: 0.0
@@ -32,106 +24,67 @@ population:
     yaw: 0.0
     pitch: 0.0
 
+# 显示设置。布尔项使用 true 开启、false 关闭。
 presentation:
-  # Add the fake players to the global TAB player list for every viewer,
-  # regardless of their current world.
+  # 按 Tab 时列出假人。
   tab-list: true
-
-  # Fake player entities are only shown to viewers in the same world within
-  # this distance. TAB entries remain global.
+  # 同世界内显示假人实体的距离，单位为格。
   entity-view-distance: 96
-
-  # How often (in server ticks; 20 = 1 second) viewer visibility is
-  # reconciled. 200 ticks = 10 seconds. Location-bound work is always
-  # scheduled on the owning entity/region scheduler.
+  # 附近实体可见性检查间隔，20～72000 刻。不会定期重发整份 Tab。
   sync-interval-ticks: 200
-
-  # Send the skin-layer metadata (hat/jacket/sleeves) when supported.
+  # 显示外层皮肤。
   skin-layers: true
-
-  # Fake players are packet-only and have no real physics. When true, a
-  # simulated fall to the surface is animated with teleport packets after
-  # spawning. Set to false to keep them exactly at the spawn point.
+  # 只在已加载区块探测地面，关闭后不安排下落任务。
   gravity: true
 
+# 按名字异步查找公开皮肤。缓存上限 1024 条，排队上限 256，满时使用备用皮肤。
 profiles:
-  # Username-based skin lookup. Uses the official Mojang profile endpoints.
-  # No credentials are required. Successful and negative results are cached.
   enabled: true
+  # 有效皮肤缓存时间，单位为小时。
   cache-ttl-hours: 168
+  # 无皮肤或查询失败时的缓存时间，单位为分钟。
   negative-cache-minutes: 10
+  # 单次请求超时秒数。
   request-timeout-seconds: 5
+  # 并行查询数，1～8。
   max-concurrent-requests: 2
-
-  # Transient lookup failures (timeouts, rate limits, connection errors) are
-  # retried with exponential backoff before a negative result is cached.
-  # Set retry-attempts to 0 to disable retries.
+  # 临时失败时重试 0～5 次，退避时间单位为毫秒。
   retry-attempts: 2
   retry-backoff-millis: 1500
-
-  # Optional fallback texture (base64 "value" and "signature" from a signed
-  # textures property). Leave empty to let the client render its default
-  # Steve/Alex skin when a lookup fails.
+  # 可填纹理值及对应签名，留空使用默认外观。
   fallback-skin:
     value: ""
     signature: ""
 
-# Randomized TAB ping for fake players. The listed-player sample of the
-# server-browser response cannot carry ping values (vanilla protocol), so
-# this only affects the in-game TAB list.
+# Tab 列表延迟，最小和最大值单位为毫秒。支持独立延迟及定时波动。
 ping:
   enabled: true
-
-  # Inclusive range in milliseconds. Values should stay above 0 so the client
-  # renders a ping icon instead of "no connection".
   minimum-ms: 20
   maximum-ms: 220
-
-  # How often each assigned value may drift within the configured range.
+  # 延迟变化的间隔秒数。
   update-interval-seconds: 30
-
-  # true  = every fake player gets its own value (distinct when the range
-  #         allows it); false = all fake players share one value.
   randomize-per-player: true
-
-  # Periodically change assigned values by a small randomized amount while
-  # keeping them inside the configured range.
   variation-enabled: true
 
-# Server-browser status response. The legacy "server-status" section with the
-# same semantics (and its nested "sample" section) is still accepted.
+# 多人游戏列表显示设置，不改变 Bukkit 的真实在线人数。
 server-list:
   enabled: true
-
-  # active     = real online players + currently active fake players
-  # configured = real online players + all enabled saved identities
-  # disabled   = real online players only
+  # ACTIVE 按当前假人统计，CONFIGURED 按配置名单统计，DISABLED 不计假人。
   count-mode: ACTIVE
-
-  # Add the fake-player count to the displayed online count. The server's
-  # configured max-players value is never modified.
+  # 将假人计入列表人数。
   include-fake-count: true
-
-  # Allow fake player names in the hover sample. When false, the sample can
-  # still contain real players.
+  # 鼠标悬停人数时显示假人名。
   include-fake-sample-names: true
-
-  # Keep the real players already supplied by the server in the sample.
+  # 列表样本中保留真人。
   include-real-players: true
-
-  # Maximum number of sample entries. The vanilla client only renders a
-  # small subset; values above 12 are not useful. 0 clears the sample.
+  # 悬停名字数量上限，0～100。
   sample-size: 12
 
+# 模拟聊天开关在 chat.yml，默认关闭。这里设置广播方式和控制台记录。
 chat:
-  # Simulated lines are delivered as plain server chat broadcasts. They are
-  # visually normal chat lines but are not signed player-chat packets.
-  # This is the only supported delivery mode.
   delivery: broadcast
   broadcast-to-console: true
 
+# 未验证的版本是否允许尝试加载数据包适配器。
 compatibility:
-  # When the exact server version has no verified adapter, the closest known
-  # mojmap packet adapter is used and a loud warning is logged. Set to false
-  # to refuse to start on unverified versions instead.
   allow-untested-adapters: true

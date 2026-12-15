@@ -1,5 +1,5 @@
-name: PhantomPlayers
-version: '1.0.0'
+name: JiuJiujiaren
+version: '1.0.1'
 main: me.sparklee.phantomplayers.PhantomPlayers
 api-version: '1.21'
 folia-supported: true
@@ -8,7 +8,7 @@ description: Configuration-driven fake-player population for Paper and Folia.
 author: sparklee
 commands:
   fp:
-    description: PhantomPlayers management
+    description: JiuJiujiaren management
     usage: /fp <spawn|spawnall|despawn|despawnall|list|reload>
 permissions:
   phantomplayers.spawn:
@@ -27,7 +27,7 @@ permissions:
     description: Reload configuration, names, and chat templates
     default: op
   phantomplayers.admin:
-    description: Grants all PhantomPlayers permissions
+    description: Grants all JiuJiujiaren permissions
     default: op
     children:
       phantomplayers.spawn: true

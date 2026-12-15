@@ -29,7 +29,7 @@ import java.util.logging.Logger;
 public final class IdentityManager {
 
     private static final List<String> HEADER = List.of(
-            "PhantomPlayers identity overrides (optional).",
+            "JiuJiujiaren identity overrides (optional).",
             "",
             "names.txt is the spawn pool. This file only changes how individual",
             "names behave, and it can be deleted at any time.",

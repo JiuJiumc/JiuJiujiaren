@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "me.sparklee"
-version = "1.0.0"
+version = "1.0.1"
 description = "Advanced fake-player population plugin for Paper and Folia"
 
 repositories {
@@ -48,12 +48,13 @@ tasks.test {
 }
 
 tasks.jar {
-    archiveBaseName.set("PhantomPlayers")
+    archiveVersion.set("")
+    archiveBaseName.set("JiuJiujiaren")
     from("LICENSE") { into("META-INF") }
     isPreserveFileTimestamps = false
     isReproducibleFileOrder = true
     manifest {
-        attributes("Implementation-Title" to "PhantomPlayers", "Implementation-Version" to project.version)
+        attributes("Implementation-Title" to "JiuJiujiaren", "Implementation-Version" to project.version)
     }
 }
 

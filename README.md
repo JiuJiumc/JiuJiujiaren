@@ -1,3 +1,18 @@
+# JiuJiujiaren · 1.0.1
+
+基于 [Sparkleeop/PhantomPlayers](https://github.com/Sparkleeop/PhantomPlayers/tree/f41f09523da6173795234d436afa90a99644e775) 的 MIT 分支，保留原作者与许可证。
+面向 Folia 26.2 和 Java 25。插件名称、数据目录和成品文件使用 JiuJiujiaren，保留原 Java 包、UUID 算法、/fp 命令、phantomplayers.* 权限和占位符。
+本分支仅模拟客户端显示，不会产生真实登录或首次进服事件。模拟聊天默认关闭。批量添加可用 /fp despawnall 中断。重启后默认没有活动假人。
+皮肤查询排队最多 256 项，过载使用备用外观。缓存最多 1024 条，分批异步写入。Tab 在加入、重载或数据变化时更新。
+
+## 编译
+
+源码包含完整插件工程、测试、资源、Gradle Wrapper 和 MIT 许可证。安装 JDK 21 和 25，使用 JDK 25 运行 Gradle，联网下载依赖。Windows 在工程根目录执行 gradlew.bat clean build，Linux 执行 sh gradlew clean build。产物为 build/libs/JiuJiujiaren.jar。API 编译检查包含 dev.folia:folia-api:26.2.build.7-beta。
+
+---
+
+以下是上游原始说明，仅供了解原项目。版本、构建文件名、目录、默认聊天及兼容性以本节和本分支配置为准。
+
 # PhantomPlayers
 
 PhantomPlayers is a configuration-driven fake-player population plugin for Paper and Folia. It creates packet-only virtual players that appear in the global TAB list and as entities to nearby players, without creating real server-side player connections.

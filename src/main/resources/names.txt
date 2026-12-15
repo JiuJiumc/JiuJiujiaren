@@ -1,4 +1,4 @@
-# PhantomPlayers username pool
+# JiuJiujiaren username pool
 # One username per line. Blank lines and lines beginning with "#" are ignored.
 # Valid Minecraft-style usernames: 3-16 characters using A-Z, a-z, 0-9 and "_".
 # These are fictional identities; skin lookup falls back gracefully when a name

@@ -71,13 +71,13 @@ public final class SkinService implements AutoCloseable {
         cache.prune(System.currentTimeMillis());
         ProfileLookup lookup;
         if (next.enabled()) {
-            lookup = new MojangProfileLookup(next.requestTimeoutSeconds(), "PhantomPlayers/1.0.0");
+            lookup = new MojangProfileLookup(next.requestTimeoutSeconds(), "JiuJiujiaren/1.0.1");
         } else {
             lookup = username -> LookupOutcome.notFound("profile lookups are disabled");
         }
         ThreadFactory factory = runnable -> {
             Thread thread = new Thread(runnable,
-                    "PhantomPlayers-Skins-" + threadCounter.incrementAndGet());
+                    "JiuJiujiaren-Skins-" + threadCounter.incrementAndGet());
             thread.setDaemon(true);
             return thread;
         };
@@ -130,7 +130,7 @@ public final class SkinService implements AutoCloseable {
             cache.prune(System.currentTimeMillis());
             YamlConfiguration configuration = new YamlConfiguration();
             configuration.options().setHeader(List.of(
-                    "PhantomPlayers resolved profile cache.",
+                    "JiuJiujiaren resolved profile cache.",
                     "Entries contain only public Mojang texture data and lookup timestamps."
             ));
             ConfigurationSection section = configuration.createSection("entries");

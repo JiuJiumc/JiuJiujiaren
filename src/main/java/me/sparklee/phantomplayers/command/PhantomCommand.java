@@ -108,7 +108,7 @@ public final class PhantomCommand implements CommandExecutor, TabCompleter {
     private void list(CommandSender sender, int page) {
         List<ActiveFakePlayer> active = registry.snapshot();
         Metrics.Snapshot metrics = plugin.metrics().snapshot();
-        sender.sendMessage(Text.highlight("PhantomPlayers population"));
+        sender.sendMessage(Text.highlight("JiuJiujiaren · 假人状态"));
         sender.sendMessage(Text.info("Active: " + active.size() + " / " + plugin.settings().population().maxActive()
                 + "  |  Configured identities: " + identities.enabledCount()
                 + "  |  Recent names: " + registry.recentCount()));
@@ -158,22 +158,22 @@ public final class PhantomCommand implements CommandExecutor, TabCompleter {
     }
 
     private void usage(CommandSender sender) {
-        sender.sendMessage(Text.highlight("PhantomPlayers commands"));
+        sender.sendMessage(Text.highlight("JiuJiujiaren · 假人管理"));
         if (sender.hasPermission("phantomplayers.spawn")) {
-            sender.sendMessage(Text.info("/fp spawn <name> - spawn one fake player"));
-            sender.sendMessage(Text.info("/fp spawnall - spawn the configured population"));
+            sender.sendMessage(Text.info("/fp spawn <name> - 添加一个假人"));
+            sender.sendMessage(Text.info("/fp spawnall - 分批添加假人"));
         }
         if (sender.hasPermission("phantomplayers.despawn")) {
-            sender.sendMessage(Text.info("/fp despawn <name> - despawn one fake player"));
+            sender.sendMessage(Text.info("/fp despawn <name> - 移除一个假人"));
         }
         if (sender.hasPermission("phantomplayers.despawnall")) {
-            sender.sendMessage(Text.info("/fp despawnall - despawn every fake player"));
+            sender.sendMessage(Text.info("/fp despawnall - 清空假人并取消未完成的批次"));
         }
         if (sender.hasPermission("phantomplayers.list")) {
-            sender.sendMessage(Text.info("/fp list [page] - population details"));
+            sender.sendMessage(Text.info("/fp list [page] - 查看假人状态和列表"));
         }
         if (sender.hasPermission("phantomplayers.reload")) {
-            sender.sendMessage(Text.info("/fp reload - reload all configuration files"));
+            sender.sendMessage(Text.info("/fp reload - 重载假人配置"));
         }
     }
 

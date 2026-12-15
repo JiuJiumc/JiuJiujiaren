@@ -105,7 +105,7 @@ public final class PhantomPlayers extends JavaPlugin {
             packets = NmsLoader.create(platformInfo, getLogger(),
                     settings.compatibility().allowUntestedAdapters());
         } catch (CompatibilityException exception) {
-            getLogger().severe("PhantomPlayers cannot start on this server:");
+            getLogger().severe("JiuJiujiaren cannot start on this server:");
             getLogger().severe(exception.getMessage());
             skins.close();
             getServer().getPluginManager().disablePlugin(this);
