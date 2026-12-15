@@ -97,6 +97,29 @@ public final class IdentityManager {
         return created;
     }
 
+    public synchronized void releaseTransient(String name) {
+        String key = NameRules.key(name);
+        if (!overrideNames.containsKey(key) && identities.remove(key) != null) {
+            version++;
+        }
+    }
+
+    // The source was parsed off-thread and is no longer mutated after publication.
+    public synchronized void replaceWith(IdentityManager source) {
+        identities.clear();
+        identities.putAll(source.identities);
+        spawnPool.clear();
+        spawnPool.addAll(source.spawnPool);
+        disabled.clear();
+        disabled.addAll(source.disabled);
+        customUuids.clear();
+        customUuids.putAll(source.customUuids);
+        overrideNames.clear();
+        overrideNames.putAll(source.overrideNames);
+        dirty = source.dirty;
+        version++;
+    }
+
     public synchronized FakeIdentity get(String name) {
         return identities.get(NameRules.key(name));
     }
