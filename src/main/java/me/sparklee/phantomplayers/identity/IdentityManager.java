@@ -49,6 +49,8 @@ public final class IdentityManager {
     private final Map<String, String> overrideNames = new LinkedHashMap<>();
     private boolean dirty;
     private long version;
+    private long countedVersion = -1;
+    private int enabledCount;
 
     public IdentityManager(Path dataFolder, Logger logger) {
         this.file = dataFolder.resolve("players.yml");
@@ -154,12 +156,17 @@ public final class IdentityManager {
     }
 
     public synchronized int enabledCount() {
+        if (countedVersion == version) {
+            return enabledCount;
+        }
         int count = 0;
         for (FakeIdentity identity : identities.values()) {
             if (identity.enabled()) {
                 count++;
             }
         }
+        countedVersion = version;
+        enabledCount = count;
         return count;
     }
 
